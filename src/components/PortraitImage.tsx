@@ -21,7 +21,7 @@ export function PortraitImage({ alt, className = '' }: PortraitImageProps) {
 
   return (
     <img
-      src={'/src/assets/images/adityaImage.jpeg'}
+      src='/src/assets/images/adityaImage.jpeg'
       alt={alt}
       referrerPolicy="no-referrer"
       
