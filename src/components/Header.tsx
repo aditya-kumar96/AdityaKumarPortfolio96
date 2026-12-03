@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { PageId, TransitionType } from '../types/portfolio';
+import { PORTFOLIO_CONFIG, type PageId, type TransitionType } from '../types/portfolio';
 import { PortraitImage } from './PortraitImage';
 
 interface HeaderProps {
@@ -64,11 +64,10 @@ export function Header({ activePage, onNavigate, isDark, onToggleTheme }: Header
                 data-path={item.id}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => handleLinkClick(e, item.id)}
-                className={`px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-colors whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-surface-container-high text-on-surface border border-surface-container-highest'
-                    : 'text-on-surface-variant hover:text-on-surface border border-transparent'
-                }`}
+                className={`px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-colors whitespace-nowrap shrink-0 ${isActive
+                  ? 'bg-surface-container-high text-on-surface border border-surface-container-highest'
+                  : 'text-on-surface-variant hover:text-on-surface border border-transparent'
+                  }`}
               >
                 {item.label}
               </a>
@@ -84,11 +83,10 @@ export function Header({ activePage, onNavigate, isDark, onToggleTheme }: Header
               aria-label="Light mode"
               aria-pressed={!isDark}
               onClick={() => onToggleTheme(false)}
-              className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${
-                !isDark
-                  ? 'bg-surface-container-high text-on-surface'
-                  : 'text-outline hover:text-on-surface'
-              }`}
+              className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${!isDark
+                ? 'bg-surface-container-high text-on-surface'
+                : 'text-outline hover:text-on-surface'
+                }`}
             >
               <span className="material-symbols-outlined text-[16px]">light_mode</span>
             </button>
@@ -97,20 +95,20 @@ export function Header({ activePage, onNavigate, isDark, onToggleTheme }: Header
               aria-label="Dark mode"
               aria-pressed={isDark}
               onClick={() => onToggleTheme(true)}
-              className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${
-                isDark
-                  ? 'bg-surface-container-high text-on-surface'
-                  : 'text-outline hover:text-on-surface'
-              }`}
+              className={`w-7 h-7 flex items-center justify-center rounded-full transition-colors ${isDark
+                ? 'bg-surface-container-high text-on-surface'
+                : 'text-outline hover:text-on-surface'
+                }`}
             >
               <span className="material-symbols-outlined text-[16px]">dark_mode</span>
             </button>
           </div>
 
           <a
-            href="#contact"
+            href={PORTFOLIO_CONFIG.resumeUrl}
             data-path="contact"
-            onClick={(e) => handleLinkClick(e, 'contact')}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-surface-container-highest/70 font-label-sm text-label-sm text-on-surface hover:bg-surface-container-high hover:border-outline-variant transition-all whitespace-nowrap shrink-0"
           >
             <span>Resume</span>
@@ -157,11 +155,10 @@ export function Header({ activePage, onNavigate, isDark, onToggleTheme }: Header
                   data-path={item.id}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, item.id)}
-                  className={`px-3.5 py-2.5 rounded-lg font-label-md text-label-md transition-colors ${
-                    isActive
-                      ? 'bg-surface-container-high text-on-surface'
-                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
-                  }`}
+                  className={`px-3.5 py-2.5 rounded-lg font-label-md text-label-md transition-colors ${isActive
+                    ? 'bg-surface-container-high text-on-surface'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
+                    }`}
                 >
                   {item.label}
                 </a>

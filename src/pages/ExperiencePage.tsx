@@ -1,5 +1,5 @@
 
-import type { PageId, TransitionType } from '../types/portfolio';
+import { PORTFOLIO_CONFIG } from '../types/portfolio';
 import { useEffect } from 'react';
 
 
@@ -7,12 +7,9 @@ import { useAppDispatch } from '../hooks/useAppDispatch';
 import { useAppSelector } from '../hooks/useAppSelector';
 import { fetchExperiences } from '../store/slices/experienceSlice';
 
-interface ExperiencePageProps {
-  onNavigate: (page: PageId, transition?: TransitionType) => void;
-  onOpenResume: () => void;
-}
 
-export function ExperiencePage({ onOpenResume }: ExperiencePageProps) {
+
+export function ExperiencePage() {
   const accentBars = ['primary', 'secondary', 'outline'] as const;
   const dispatch = useAppDispatch();
 
@@ -111,18 +108,18 @@ export function ExperiencePage({ onOpenResume }: ExperiencePageProps) {
 
             {/* Action Panel */}
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 items-stretch lg:items-end">
-              <button
-                type="button"
-                onClick={onOpenResume}
+              <a
+                href={PORTFOLIO_CONFIG.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-fixed transition-colors shadow-md group whitespace-nowrap shrink-0"
               >
                 <span className="material-symbols-outlined text-[18px]">description</span>
-                <span>Download Full Resume (.PDF)</span>
+                <span>Aditya Kumar Resume (.PDF)</span>
                 <span className="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">
-                  download
+                  open_in_new
                 </span>
-              </button>
-
+              </a>
             </div>
           </div>
 
@@ -298,14 +295,14 @@ export function ExperiencePage({ onOpenResume }: ExperiencePageProps) {
                 <span className="material-symbols-outlined text-[18px]">mail</span>
                 <span>aadi.kori.6395@gmail.com</span>
               </a>
-              <button
-                type="button"
-                onClick={onOpenResume}
+              <a
+                href={PORTFOLIO_CONFIG.resumeUrl}
+                download="Aditya-Kumar-Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-md text-label-md transition-colors whitespace-nowrap shrink-0"
               >
                 <span className="material-symbols-outlined text-[18px]">file_download</span>
-                <span>Download .PDF</span>
-              </button>
+                <span>Download Resume (.PDF)</span>
+              </a>
             </div>
           </div>
         </div>

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { ProjectSpecModal } from '../components/ProjectSpecModal'
-import { ResumeModal } from '../components/ResumeModal'
 
 import { AboutPage } from './AboutPage'
 import { ContactPage } from './ContactPage'
@@ -55,7 +54,7 @@ export default function Home() {
     const [isDark, setIsDark] = useState<boolean>(getSavedTheme)
     const [selectedProject, setSelectedProject] =
         useState<PortfolioProject | null>(null)
-    const [resumeModalOpen, setResumeModalOpen] = useState(false)
+
 
     // Fetch profile data through Redux.
     useEffect(() => {
@@ -169,10 +168,7 @@ export default function Home() {
                     )}
 
                     {activePage === 'experience' && (
-                        <ExperiencePage
-                            onNavigate={handleNavigate}
-                            onOpenResume={() => setResumeModalOpen(true)}
-                        />
+                        <ExperiencePage />
                     )}
 
                     {activePage === 'about' && (
@@ -181,7 +177,6 @@ export default function Home() {
 
                     {activePage === 'contact' && (
                         <ContactPage
-                            onOpenResume={() => setResumeModalOpen(true)}
                         />
                     )}
                 </div>
@@ -195,11 +190,6 @@ export default function Home() {
                 onDiscuss={() => handleNavigate('contact', 'push')}
             />
 
-            <ResumeModal
-                isOpen={resumeModalOpen}
-                onClose={() => setResumeModalOpen(false)}
-                onContact={() => handleNavigate('contact', 'push')}
-            />
         </div>
     )
 }

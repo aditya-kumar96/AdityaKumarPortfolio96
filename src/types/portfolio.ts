@@ -22,6 +22,7 @@ export type PageId = 'overview' | 'projects' | 'experience' | 'about' | 'contact
 export type TransitionType = 'none' | 'push';
 
 export type ProjectCategory = 'mobile' | 'backend' | 'kiosk' | 'spatial';
+export const PORTFOLIO_CONFIG = { resumeUrl: "/assests/Resume.pdf" }
 
 export interface ProjectSpecDetail {
     id: string;
@@ -46,15 +47,15 @@ export interface ProjectSpecDetail {
 }
 
 export interface PortfolioProject {
-  id: number
-  title: string
-  slug: string
-  description: string
-  tech_stack: string
-  github_url: string | null
-  live_url: string | null
-  featured: boolean
-  is_published: boolean
+    id: number
+    title: string
+    slug: string
+    description: string
+    tech_stack: string
+    github_url: string | null
+    live_url: string | null
+    featured: boolean
+    is_published: boolean
 }
 export interface ExperienceRole {
     id: string;

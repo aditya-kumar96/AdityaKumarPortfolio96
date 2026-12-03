@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { useAppDispatch } from '../hooks/useAppDispatch';
 import { useAppSelector } from '../hooks/useAppSelector';
 import { fetchContact } from '../store/slices/contactSlice';
+import { PORTFOLIO_CONFIG } from '../types/portfolio';
 
-interface ContactPageProps {
-  onOpenResume: () => void;
-}
+
 
 type EngagementType = 'full-time' | 'mvp-sprint' | 'advisory';
 
@@ -15,7 +14,7 @@ const ENGAGEMENT_OPTIONS: Array<{ id: EngagementType; label: string }> = [
   { id: 'advisory', label: 'Architecture Audit' },
 ];
 
-export function ContactPage({ onOpenResume }: ContactPageProps) {
+export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const CONTACT_EMAIL = 'aadi.kori.6395@gmail.com';
@@ -332,9 +331,9 @@ ${scope}
               </div>
 
               {/* Download Resume Strip */}
-              <button
-                type="button"
-                onClick={onOpenResume}
+              <a
+                href={PORTFOLIO_CONFIG.resumeUrl}
+                download="Aditya-Kumar-Resume.pdf"
                 className="w-full text-left flex items-center justify-between p-3 rounded-lg bg-surface-container-high hover:bg-surface-variant transition-colors shadow-sm"
               >
                 <div className="flex items-center gap-2.5">
@@ -346,15 +345,14 @@ ${scope}
                       Curriculum Vitae
                     </p>
                     <p className="font-code-sm text-code-sm text-outline">
-                      PDF · 428 KB · Updated This Month
+                      Resume · PDF document
                     </p>
                   </div>
                 </div>
                 <span className="material-symbols-outlined text-on-surface-variant text-[18px]">
                   download
                 </span>
-              </button>
-
+              </a>
 
             </div>
           </div>
