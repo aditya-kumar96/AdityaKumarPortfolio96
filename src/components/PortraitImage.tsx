@@ -4,7 +4,7 @@ interface PortraitImageProps {
   alt: string;
   className?: string;
 }
-
+import adityaImage from '../assets/images/adityaImage.jpeg';
 export function PortraitImage({ alt, className = '' }: PortraitImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -21,12 +21,12 @@ export function PortraitImage({ alt, className = '' }: PortraitImageProps) {
 
   return (
     <img
-      src='/src/assets/images/adityaImage.jpeg'
+      src={adityaImage}
       alt={alt}
       referrerPolicy="no-referrer"
-      
+
       onError={() => setHasError(true)}
-      className={className }
+      className={className}
     />
   );
 }
